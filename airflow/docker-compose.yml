@@ -1,0 +1,31 @@
+# =====================================================================
+# Airflow em um único contêiner (SequentialExecutor + SQLite) - leve o
+# suficiente para rodar num notebook. Não é o jeito recomendado para
+# produção (lá se usa LocalExecutor ou CeleryExecutor com Postgres), mas
+# é suficiente para o trabalho: 2 DAGs, poucas tasks, sem paralelismo real.
+#
+# As credenciais de acesso ao SQL Server e ao Postgres NÃO ficam aqui.
+# Elas são cadastradas depois de o container subir, direto na interface
+# do Airflow (Admin > Connections), e ficam guardadas no metastore do
+# próprio Airflow - nunca em variável de ambiente, .env ou neste arquivo.
+# Ver instruções no README.
+# =====================================================================
+
+services:
+  airflow:
+    build: .
+    container_name: airflow
+    ports:
+      - "8080:8080"
+    environment:
+      - AIRFLOW__CORE__EXECUTOR=SequentialExecutor
+      - AIRFLOW__CORE__LOAD_EXAMPLES=false
+      - AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION=false
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./logs:/opt/airflow/logs
+      - ./plugins:/opt/airflow/plugins
+    command: >
+      bash -c "airflow db migrate &&
+               airflow users create --username admin --password admin --firstname Admin --lastname User --role Admin --email admin@example.com || true &&
+               airflow scheduler & airflow webserver"

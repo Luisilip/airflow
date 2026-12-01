@@ -1,0 +1,19 @@
+# Nunca subir segredos/credenciais pro GitHub.
+.env
+.env.*
+!.env.example
+
+# Artefatos do Airflow gerados em tempo de execução (não fazem parte do código)
+airflow/logs/
+airflow/plugins/
+airflow/dags/__pycache__/
+**/__pycache__/
+*.pyc
+
+# Banco local do Airflow (quando SQLite é usado fora de container)
+airflow.db
+
+# Diversos
+.DS_Store
+.vscode/
+.idea/

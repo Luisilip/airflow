@@ -136,6 +136,3 @@ diferença é a orquestração: cada etapa é uma *task* do Airflow, com
 dependências explícitas (as 6 dimensões precisam terminar antes da fato,
 via Dataset), retries automáticos e observabilidade (logs e grafo) prontos
 na própria ferramenta.
-
-## Autor
-[Nome do(a) aluno(a)] — trabalho individual — [Disciplina] — [Instituição]

@@ -94,9 +94,10 @@ def dw_adventureworks_fact():
             "total_product_cost", "gross_profit", "src_sales_order_id", "src_sales_order_detail_id",
             "src_modified_date",
         ]
+        df = df.rename(columns={"modified_date": "src_modified_date"})
         records = [
             tuple(clean_value(v) for v in row) + (run_id,)
-            for row in df.rename(columns={"modified_date": "src_modified_date"})[columns].itertuples(index=False)
+            for row in df[columns].itertuples(index=False)
         ]
 
         upsert_sql = f"""

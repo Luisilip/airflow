@@ -164,7 +164,9 @@ CREATE TABLE dw.fact_sales (
     src_sales_order_id         INT NOT NULL,
     src_sales_order_detail_id     INT NOT NULL,
     src_modified_date          TIMESTAMP NOT NULL,
-    dw_batch_id              VARCHAR(50) NOT NULL,  -- aqui vai o run_id da DAG do Airflow
+    dw_batch_id              VARCHAR(255) NOT NULL,  -- run_id da DAG do Airflow; precisa ser largo porque
+                                                      -- run_ids disparados por Dataset ficam maiores que os
+                                                      -- manuais (ex.: "dataset_triggered__2026-12-01T01:21:50...")
     dw_load_date             TIMESTAMP NOT NULL DEFAULT now(),
     CONSTRAINT uq_fact_sales_src UNIQUE (src_sales_order_id, src_sales_order_detail_id)
 );
